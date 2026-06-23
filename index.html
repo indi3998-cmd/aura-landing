@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA — Твой персональный AI-коуч в Telegram</title>
+<meta name="description" content="AURA — AI-коуч нового поколения. Стилист, психолог и астролог в одном боте. Попробуй бесплатно.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--purple:#b57bee;--dark-purple:#7c3aed;--bg:#0a0a14;--card:#12121f;--text:#e8e8ff;--muted:#8888aa}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+  a{color:var(--purple);text-decoration:none}
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(181,123,238,0.15) 0%,transparent 70%);pointer-events:none}
+  .logo{font-size:48px;letter-spacing:8px;font-weight:700;background:linear-gradient(135deg,#d4a8ff,#b57bee,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+  .tagline{font-size:18px;color:var(--muted);margin-bottom:8px;letter-spacing:2px;text-transform:uppercase}
+  h1{font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.15;margin-bottom:24px;max-width:700px}
+  h1 span{background:linear-gradient(135deg,#d4a8ff,#b57bee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .subtitle{font-size:18px;color:var(--muted);max-width:500px;line-height:1.6;margin-bottom:40px}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#b57bee,#7c3aed);color:#fff;padding:18px 40px;border-radius:50px;font-size:18px;font-weight:700;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 8px 32px rgba(181,123,238,0.4)}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(181,123,238,0.6);color:#fff}
+  .cta-sub{font-size:14px;color:var(--muted);margin-top:12px}
+  .stars{color:#f5c842;font-size:18px;letter-spacing:2px}
+  .section{padding:80px 20px;max-width:1100px;margin:0 auto}
+  .section-title{text-align:center;font-size:clamp(24px,3vw,36px);font-weight:700;margin-bottom:16px}
+  .section-sub{text-align:center;color:var(--muted);font-size:16px;margin-bottom:56px;max-width:500px;margin-left:auto;margin-right:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .card{background:var(--card);border:1px solid rgba(181,123,238,0.15);border-radius:20px;padding:32px;transition:transform 0.2s,border-color 0.2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(181,123,238,0.4)}
+  .card-icon{font-size:40px;margin-bottom:16px}
+  .card h3{font-size:20px;font-weight:700;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px;line-height:1.6}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:steps}
+  .step{background:var(--card);border-radius:20px;padding:32px;position:relative;border:1px solid rgba(181,123,238,0.1)}
+  .step::before{content:counter(steps);counter-increment:steps;position:absolute;top:-16px;left:32px;background:linear-gradient(135deg,#b57bee,#7c3aed);color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .step h3{font-size:17px;font-weight:700;margin-bottom:8px;margin-top:8px}
+  .step p{color:var(--muted);font-size:14px;line-height:1.5}
+  .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:900px;margin:0 auto}
+  .plan{background:var(--card);border:1px solid rgba(181,123,238,0.15);border-radius:20px;padding:32px;text-align:center}
+  .plan.featured{border-color:var(--purple);background:linear-gradient(135deg,rgba(181,123,238,0.1),rgba(124,58,237,0.1))}
+  .plan-badge{background:var(--purple);color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:16px;display:inline-block}
+  .plan-name{font-size:22px;font-weight:700;margin-bottom:8px}
+  .plan-price{font-size:40px;font-weight:800;margin:16px 0 8px;background:linear-gradient(135deg,#d4a8ff,#b57bee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .plan-price span{font-size:16px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+  .plan-features{list-style:none;text-align:left;margin:20px 0 24px;color:var(--muted);font-size:14px}
+  .plan-features li{padding:6px 0;display:flex;align-items:center;gap:8px}
+  .plan-features li::before{content:'✦';color:var(--purple);font-size:12px}
+  .plan-btn{width:100%;padding:14px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;border:none;background:linear-gradient(135deg,#b57bee,#7c3aed);color:#fff;transition:opacity 0.2s}
+  .plan-btn:hover{opacity:0.85}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .review{background:var(--card);border-radius:16px;padding:24px;border:1px solid rgba(181,123,238,0.1)}
+  .review-text{font-size:15px;line-height:1.6;color:var(--text);margin-bottom:16px}
+  .review-author{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
+  .review-author::before{content:'';width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#b57bee,#7c3aed);display:inline-block}
+  .cta-section{background:linear-gradient(135deg,rgba(181,123,238,0.1),rgba(124,58,237,0.1));border:1px solid rgba(181,123,238,0.2);border-radius:24px;padding:64px 40px;text-align:center;margin:40px 20px 80px}
+  .cta-section h2{font-size:clamp(24px,3vw,40px);font-weight:800;margin-bottom:16px}
+  .cta-section p{color:var(--muted);font-size:17px;margin-bottom:32px}
+  footer{border-top:1px solid rgba(181,123,238,0.1);padding:32px 20px;text-align:center;color:var(--muted);font-size:14px}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(181,123,238,0.3),transparent);margin:0 auto;max-width:600px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="logo">AURA</div>
+  <p class="tagline">AI-коуч нового поколения</p>
+  <h1>Твой личный <span>стилист, психолог<br>и астролог</span> в Telegram</h1>
+  <p class="subtitle">Более 47 инструментов для твоего развития. Работает 24/7. Начни бесплатно прямо сейчас.</p>
+  <a href="https://t.me/aura_personal_coach_bot" class="cta">✦ Начать бесплатно</a>
+  <p class="cta-sub">7 дней бесплатного доступа · Без карты</p>
+  <div style="margin-top:32px">
+    <div class="stars">★★★★★</div>
+    <p style="color:var(--muted);font-size:14px;margin-top:6px">Тысячи пользователей доверяют AURA</p>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section">
+  <h2 class="section-title">Всё, что тебе нужно — в одном боте</h2>
+  <p class="section-sub">AURA объединяет лучшие практики психологии, моды и астрологии</p>
+  <div class="grid">
+    <div class="card"><div class="card-icon">👗</div><h3>AI-стилист</h3><p>Персональный образ под погоду, повод и твой тип внешности. FLUX-генерация луков, видео-примерка 360°</p></div>
+    <div class="card"><div class="card-icon">💜</div><h3>Психолог</h3><p>24 темы разговора, КПТ-техники, упражнения для тревоги. PHQ-9/GAD-7 мониторинг состояния</p></div>
+    <div class="card"><div class="card-icon">✨</div><h3>Астрология</h3><p>Ежедневный гороскоп, лунный календарь, натальная карта. Карта совместимости с партнёром</p></div>
+    <div class="card"><div class="card-icon">🎯</div><h3>Карта дня</h3><p>Ежедневный расклад: Сила, Напряжение, Трудность. Персональные аффирмации и намерение дня</p></div>
+    <div class="card"><div class="card-icon">🌟</div><h3>Тест «Богиня»</h3><p>Определи свой архетип из 5 богинь. Персональные советы по стилю, отношениям и карьере</p></div>
+    <div class="card"><div class="card-icon">👥</div><h3>Группы поддержки</h3><p>6 анонимных сообществ: тревога, отношения, самооценка, выгорание. Ты не одна</p></div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section">
+  <h2 class="section-title">Как начать</h2>
+  <p class="section-sub">Три простых шага до первого результата</p>
+  <div class="steps">
+    <div class="step"><h3>Открой бота</h3><p>Нажми «Начать» — пройди короткий квиз. AURA узнает о тебе главное за 2 минуты</p></div>
+    <div class="step"><h3>Выбери раздел</h3><p>Стилист, психолог, астролог или карта дня — выбирай что нужно прямо сейчас</p></div>
+    <div class="step"><h3>Получи результат</h3><p>Персональный ответ за секунды. AURA помнит тебя и становится лучше с каждым разговором</p></div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section">
+  <h2 class="section-title">Тарифы</h2>
+  <p class="section-sub">Начни бесплатно, перейди когда будешь готова</p>
+  <div class="pricing">
+    <div class="plan">
+      <div class="plan-name">Start</div>
+      <div class="plan-price">199 <span>₽/мес</span></div>
+      <ul class="plan-features"><li>Образ дня</li><li>Ежедневный гороскоп</li><li>Психолог (5 тем)</li><li>Карта дня</li></ul>
+      <button class="plan-btn" onclick="window.open('https://t.me/aura_personal_coach_bot','_blank')">Попробовать</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">✦ Популярный</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">499 <span>₽/мес</span></div>
+      <ul class="plan-features"><li>Всё из Start</li><li>AI-образ FLUX каждую неделю</li><li>Натальная карта</li><li>Психолог без ограничений</li><li>Видео-примерка 360°</li><li>Тест «Богиня»</li></ul>
+      <button class="plan-btn" onclick="window.open('https://t.me/aura_personal_coach_bot','_blank')">Выбрать Pro</button>
+    </div>
+    <div class="plan">
+      <div class="plan-name">VIP</div>
+      <div class="plan-price">999 <span>₽/мес</span></div>
+      <ul class="plan-features"><li>Всё из Pro</li><li>AI-образ FLUX каждый день</li><li>Карта совместимости пары</li><li>Приоритетная поддержка</li><li>Ранний доступ к новым фичам</li></ul>
+      <button class="plan-btn" onclick="window.open('https://t.me/aura_personal_coach_bot','_blank')">Выбрать VIP</button>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+<section class="section">
+  <h2 class="section-title">Что говорят пользователи</h2>
+  <div class="reviews">
+    <div class="review"><p class="review-text">«Первые три дня думала, что это просто ещё один бот. Потом поняла — AURA реально меня знает. Предложила образ под настроение, которое я даже не озвучивала. Магия 🔮»</p><div class="review-author">Анна, 28 лет · Москва</div></div>
+    <div class="review"><p class="review-text">«Психолог в AURA помог пережить расставание. Без осуждения, всегда на связи. Не заменит живого специалиста, но как поддержка 24/7 — лучшего нет»</p><div class="review-author">Мария, 31 год · Санкт-Петербург</div></div>
+    <div class="review"><p class="review-text">«Стрик уже 43 дня! Каждое утро начинаю с карты дня от AURA. Это стало ритуалом, который реально настраивает на нужный лад»</p><div class="review-author">Катя, 25 лет · Екатеринбург</div></div>
+  </div>
+</section>
+<div style="max-width:1100px;margin:0 auto">
+  <div class="cta-section">
+    <h2>Готова изменить свою жизнь?</h2>
+    <p>Первые 7 дней — бесплатно. Без карты и обязательств.</p>
+    <a href="https://t.me/aura_personal_coach_bot" class="cta">✦ Открыть AURA в Telegram</a>
+  </div>
+</div>
+<footer>
+  <p style="font-size:20px;font-weight:700;background:linear-gradient(135deg,#d4a8ff,#b57bee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px">AURA</p>
+  <p style="margin-bottom:8px"><a href="https://t.me/aura_personal_coach_bot">Telegram Bot</a> &nbsp;·&nbsp; <a href="mailto:support@aura-ai.coach">Поддержка</a></p>
+  <p>© 2026 AURA AI Coach · Сделано с 💜</p>
+</footer>
+</body>
+</html>
